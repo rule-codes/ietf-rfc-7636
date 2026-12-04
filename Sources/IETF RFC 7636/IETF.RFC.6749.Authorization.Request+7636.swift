@@ -32,17 +32,16 @@ extension IETF.RFC.`6749`.Authorization.Request {
     /// A missing `code_challenge_method` means `plain`. A method without a challenge throws.
     public var challenge: IETF.RFC.`7636`.Code.Challenge? {
         get throws(IETF.RFC.`6749`.Error) {
-            typealias Challenge = IETF.RFC.`7636`.Code.Challenge
-            let value = try IETF.RFC.`7636`.Grammar.value(Challenge.parameter, in: extensions)
-            let method = try IETF.RFC.`7636`.Grammar.value(Challenge.Method.parameter, in: extensions)
+            let value = try IETF.RFC.`7636`.Grammar.value(IETF.RFC.`7636`.Code.Challenge.parameter, in: extensions)
+            let method = try IETF.RFC.`7636`.Grammar.value(IETF.RFC.`7636`.Code.Challenge.Method.parameter, in: extensions)
             guard let value else {
-                if method != nil { throw .missingParameter(Challenge.parameter) }
+                if method != nil { throw .missingParameter(IETF.RFC.`7636`.Code.Challenge.parameter) }
                 return nil
             }
-            return try Challenge(
+            return try IETF.RFC.`7636`.Code.Challenge(
                 value,
                 method: method.map { name throws(IETF.RFC.`6749`.Error) in
-                    try Challenge.Method(name)
+                    try IETF.RFC.`7636`.Code.Challenge.Method(name)
                 } ?? .default
             )
         }
