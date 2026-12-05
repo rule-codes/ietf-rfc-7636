@@ -1,15 +1,12 @@
-import RFC_7636
+import IETF_RFC_7636
 import Testing
 
 enum `IETF.RFC.7636 Tests` {}
 
 extension `IETF.RFC.7636 Tests` {
-    @Suite
-    struct `RFC 7636 Tests` {
-        @Suite struct `RFC Example` {}
-        @Suite struct Unit {}
-        @Suite struct `Edge Case` {}
-    }
+    @Suite struct `RFC Example` {}
+    @Suite struct Unit {}
+    @Suite struct `Edge Case` {}
 }
 
 extension `IETF.RFC.7636 Tests` {
@@ -34,7 +31,7 @@ extension `IETF.RFC.7636 Tests` {
 
 // MARK: - Appendix B
 
-extension `IETF.RFC.7636 Tests`.`RFC 7636 Tests`.`RFC Example` {
+extension `IETF.RFC.7636 Tests`.`RFC Example` {
 
     @Test
     func `Appendix B octets give the verifier`() throws {
@@ -56,7 +53,7 @@ extension `IETF.RFC.7636 Tests`.`RFC 7636 Tests`.`RFC Example` {
 
 // MARK: - Unit
 
-extension `IETF.RFC.7636 Tests`.`RFC 7636 Tests`.Unit {
+extension `IETF.RFC.7636 Tests`.Unit {
 
     @Test
     func `plain challenge equals the verifier`() throws {
@@ -138,7 +135,7 @@ extension `IETF.RFC.7636 Tests`.`RFC 7636 Tests`.Unit {
 
 // MARK: - Edge cases
 
-extension `IETF.RFC.7636 Tests`.`RFC 7636 Tests`.`Edge Case` {
+extension `IETF.RFC.7636 Tests`.`Edge Case` {
 
     @Test(arguments: [42, 129, 0])
     func `verifier of the wrong length is refused`(length: Int) {
