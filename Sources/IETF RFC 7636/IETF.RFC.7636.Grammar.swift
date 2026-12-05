@@ -1,4 +1,4 @@
-internal import RFC_6749
+internal import IETF_RFC_6749
 
 extension IETF.RFC.`7636` {
 

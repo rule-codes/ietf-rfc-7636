@@ -1,4 +1,4 @@
-public import RFC_6749
+public import IETF_RFC_6749
 
 extension IETF.RFC.`7636`.Code.Challenge {
 

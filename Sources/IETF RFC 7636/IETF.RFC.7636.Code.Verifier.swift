@@ -1,7 +1,7 @@
 public import Byte
 internal import FIPS_180_4
 internal import IETF_RFC_4648
-public import RFC_6749
+public import IETF_RFC_6749
 
 extension IETF.RFC.`7636`.Code {
 
