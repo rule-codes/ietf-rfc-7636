@@ -18,7 +18,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6749", branch: "main"),
-        .package(url: "https://github.com/rule-codes/fips-180-4", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nist-fips-180-4", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
     ],
     targets: [
@@ -28,7 +28,7 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 6749", package: "ietf-rfc-6749"),
-                .product(name: "FIPS 180-4", package: "fips-180-4"),
+                .product(name: "FIPS 180-4", package: "nist-fips-180-4"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
