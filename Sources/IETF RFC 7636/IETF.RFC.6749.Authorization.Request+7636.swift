@@ -2,7 +2,6 @@ public import IETF_RFC_6749
 
 extension IETF.RFC.`6749`.Authorization.Request {
 
-    /// An authorization request that carries `code_challenge` and `code_challenge_method` (section 4.3).
     public init(
         clientID: IETF.RFC.`6749`.Client.Identifier,
         redirectURI: IETF.RFC.`3986`.URI? = nil,
@@ -27,9 +26,6 @@ extension IETF.RFC.`6749`.Authorization.Request {
         )
     }
 
-    /// The code challenge of the request, or `nil` when the request has none (section 4.3).
-    ///
-    /// A missing `code_challenge_method` means `plain`. A method without a challenge throws.
     public var challenge: IETF.RFC.`7636`.Code.Challenge? {
         get throws(IETF.RFC.`6749`.Error) {
             let value = try IETF.RFC.`7636`.Grammar.value(IETF.RFC.`7636`.Code.Challenge.parameter, in: extensions)

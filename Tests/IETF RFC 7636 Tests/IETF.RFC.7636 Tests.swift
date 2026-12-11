@@ -17,7 +17,6 @@ extension `IETF.RFC.7636 Tests` {
 
     static let challenge = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 
-    /// The 32 octets of Appendix B.
     static let octets: [UInt8] = [
         116, 24, 223, 180, 151, 153, 224, 37, 79, 250, 96, 125, 216, 173,
         187, 186, 22, 212, 37, 77, 105, 214, 191, 240, 91, 88, 5, 88, 83,
@@ -28,8 +27,6 @@ extension `IETF.RFC.7636 Tests` {
         try IETF.RFC.`3986`.URI(string)
     }
 }
-
-// MARK: - Appendix B
 
 extension `IETF.RFC.7636 Tests`.`RFC Example` {
 
@@ -50,8 +47,6 @@ extension `IETF.RFC.7636 Tests`.`RFC Example` {
         #expect(challenge.isVerified(by: verifier))
     }
 }
-
-// MARK: - Unit
 
 extension `IETF.RFC.7636 Tests`.Unit {
 
@@ -132,8 +127,6 @@ extension `IETF.RFC.7636 Tests`.Unit {
         #expect(try request.verifier == nil)
     }
 }
-
-// MARK: - Edge cases
 
 extension `IETF.RFC.7636 Tests`.`Edge Case` {
 

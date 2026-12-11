@@ -7,10 +7,8 @@ extension IETF.RFC.`7636` {
 
 extension IETF.RFC.`7636`.Grammar {
 
-    /// `code-verifier = 43*128unreserved` (section 4.1) and `code-challenge = 43*128unreserved` (section 4.2).
     static let length: ClosedRange<Int> = 43...128
 
-    /// `unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"` (section 4.1, from RFC 3986).
     static func isUnreserved(_ byte: UInt8) -> Bool {
         switch byte {
         case 0x41...0x5A, 0x61...0x7A, 0x30...0x39, 0x2D, 0x2E, 0x5F, 0x7E: true
@@ -30,7 +28,6 @@ extension IETF.RFC.`7636`.Grammar {
         }
     }
 
-    /// The value of the parameter `name` in `parameters`, or `nil` when it is absent.
     static func value(
         _ name: String,
         in parameters: [IETF.RFC.`6749`.Parameter]
