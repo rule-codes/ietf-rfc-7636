@@ -215,3 +215,13 @@ extension `IETF.RFC.7636 Tests`.`Edge Case` {
         }
     }
 }
+
+extension `IETF.RFC.7636 Tests`.Unit {
+
+    @Test
+    func `a challenge is written as its value, as an authorization request carries it`() throws {
+        let tests = `IETF.RFC.7636 Tests`.self
+        let challenge = try tests.Code.Challenge(tests.challenge, method: .s256)
+        #expect(String(describing: challenge) == tests.challenge)
+    }
+}

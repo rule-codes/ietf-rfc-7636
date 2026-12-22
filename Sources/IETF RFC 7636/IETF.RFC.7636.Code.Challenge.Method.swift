@@ -2,7 +2,7 @@ public import IETF_RFC_6749
 
 extension IETF.RFC.`7636`.Code.Challenge {
 
-    @frozen public enum Method: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Method: String, Hashable, CaseIterable {
 
         case plain = "plain"
 

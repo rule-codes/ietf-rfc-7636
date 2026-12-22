@@ -5,7 +5,7 @@ internal import NIST_FIPS_180_4
 
 extension IETF.RFC.`7636`.Code {
 
-    @frozen public struct Verifier: Hashable, Sendable {
+    @frozen public struct Verifier: Hashable {
 
         public let rawValue: String
 
@@ -39,10 +39,8 @@ extension IETF.RFC.`7636`.Code.Verifier {
     }
 }
 
-extension IETF.RFC.`7636`.Code.Verifier: CustomStringConvertible {
+extension IETF.RFC.`7636`.Code.Verifier {
     public var parameters: [IETF.RFC.`6749`.Parameter] {
         [.init(name: Self.parameter, value: rawValue)]
     }
-
-    public var description: String { rawValue }
 }

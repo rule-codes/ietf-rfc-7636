@@ -2,7 +2,7 @@ public import IETF_RFC_6749
 
 extension IETF.RFC.`7636`.Code {
 
-    @frozen public struct Challenge: Hashable, Sendable {
+    @frozen public struct Challenge: Hashable {
 
         public let rawValue: String
 
