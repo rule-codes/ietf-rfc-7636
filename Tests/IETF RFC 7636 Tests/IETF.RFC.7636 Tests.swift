@@ -68,7 +68,7 @@ extension `IETF.RFC.7636 Tests`.Unit {
     @Test
     func `authorization request carries the challenge`() throws {
         let verifier = try `IETF.RFC.7636 Tests`.Code.Verifier(`IETF.RFC.7636 Tests`.verifier)
-        let request = try IETF.RFC.`6749`.Authorization.Request(
+        let request = try IETF.RFC.`7636`.Authorization.request(
             clientID: .init("s6BhdRkqt3"),
             redirectURI: `IETF.RFC.7636 Tests`.uri("https://client.example.com/cb"),
             state: .init("xyz"),
@@ -83,7 +83,7 @@ extension `IETF.RFC.7636 Tests`.Unit {
         )
         let read = try IETF.RFC.`6749`.Authorization.Request(uri: uri)
         #expect(read == request)
-        #expect(try read.challenge == .init(verifier: verifier, method: .s256))
+        #expect(try IETF.RFC.`7636`.Authorization.challenge(in: read) == .init(verifier: verifier, method: .s256))
     }
 
     @Test
@@ -91,7 +91,7 @@ extension `IETF.RFC.7636 Tests`.Unit {
         let request = try IETF.RFC.`6749`.Authorization.Request(
             query: "response_type=code&client_id=s6BhdRkqt3&code_challenge=\(`IETF.RFC.7636 Tests`.verifier)"
         )
-        let challenge = try #require(try request.challenge)
+        let challenge = try #require(try IETF.RFC.`7636`.Authorization.challenge(in: request))
         #expect(challenge.method == .plain)
         #expect(challenge.rawValue == `IETF.RFC.7636 Tests`.verifier)
     }
@@ -99,13 +99,13 @@ extension `IETF.RFC.7636 Tests`.Unit {
     @Test
     func `authorization request without PKCE has no challenge`() throws {
         let request = try IETF.RFC.`6749`.Authorization.Request(clientID: .init("s6BhdRkqt3"))
-        #expect(try request.challenge == nil)
+        #expect(try IETF.RFC.`7636`.Authorization.challenge(in: request) == nil)
     }
 
     @Test
     func `token request carries the verifier`() throws {
         let verifier = try `IETF.RFC.7636 Tests`.Code.Verifier(`IETF.RFC.7636 Tests`.verifier)
-        let request = try IETF.RFC.`6749`.Token.Request(
+        let request = try IETF.RFC.`7636`.Token.request(
             code: .init("SplxlOBeZQQYbYS6WxSbIA"),
             redirectURI: `IETF.RFC.7636 Tests`.uri("https://client.example.com/cb"),
             verifier: verifier
@@ -118,13 +118,13 @@ extension `IETF.RFC.7636 Tests`.Unit {
         )
         let read = try IETF.RFC.`6749`.Token.Request(body: request.body)
         #expect(read == request)
-        #expect(try read.verifier == verifier)
+        #expect(try IETF.RFC.`7636`.Token.verifier(in: read) == verifier)
     }
 
     @Test
     func `token request without PKCE has no verifier`() throws {
         let request = try IETF.RFC.`6749`.Token.Request(code: .init("SplxlOBeZQQYbYS6WxSbIA"))
-        #expect(try request.verifier == nil)
+        #expect(try IETF.RFC.`7636`.Token.verifier(in: request) == nil)
     }
 }
 
@@ -165,10 +165,12 @@ extension `IETF.RFC.7636 Tests`.`Edge Case` {
             try IETF.RFC.`7636`.Code.Challenge.Method("s256")
         }
         #expect(throws: IETF.RFC.`6749`.Error.self) {
-            try IETF.RFC.`6749`.Authorization.Request(
-                query: "response_type=code&client_id=c&code_challenge=\(`IETF.RFC.7636 Tests`.challenge)"
-                    + "&code_challenge_method=S512"
-            ).challenge
+            try IETF.RFC.`7636`.Authorization.challenge(
+                in: IETF.RFC.`6749`.Authorization.Request(
+                    query: "response_type=code&client_id=c&code_challenge=\(`IETF.RFC.7636 Tests`.challenge)"
+                        + "&code_challenge_method=S512"
+                )
+            )
         }
     }
 
@@ -178,7 +180,7 @@ extension `IETF.RFC.7636 Tests`.`Edge Case` {
             query: "response_type=code&client_id=c&code_challenge_method=S256"
         )
         #expect(throws: IETF.RFC.`6749`.Error.missingParameter("code_challenge")) {
-            try request.challenge
+            try IETF.RFC.`7636`.Authorization.challenge(in: request)
         }
     }
 
@@ -189,7 +191,7 @@ extension `IETF.RFC.7636 Tests`.`Edge Case` {
                 + "&code_challenge=\(`IETF.RFC.7636 Tests`.challenge)"
         )
         #expect(throws: IETF.RFC.`6749`.Error.repeatedParameter("code_challenge")) {
-            try request.challenge
+            try IETF.RFC.`7636`.Authorization.challenge(in: request)
         }
     }
 
@@ -197,7 +199,7 @@ extension `IETF.RFC.7636 Tests`.`Edge Case` {
     func `challenge given twice when building is refused`() throws {
         let verifier = try `IETF.RFC.7636 Tests`.Code.Verifier(`IETF.RFC.7636 Tests`.verifier)
         #expect(throws: IETF.RFC.`6749`.Error.repeatedParameter("code_challenge")) {
-            try IETF.RFC.`6749`.Authorization.Request(
+            try IETF.RFC.`7636`.Authorization.request(
                 clientID: .init("c"),
                 challenge: .init(verifier: verifier),
                 extensions: [.init(name: "code_challenge", value: "x")]
@@ -209,7 +211,7 @@ extension `IETF.RFC.7636 Tests`.`Edge Case` {
     func `invalid verifier in a token request is refused`() throws {
         let request = try IETF.RFC.`6749`.Token.Request(body: "grant_type=authorization_code&code=c&code_verifier=short")
         #expect(throws: IETF.RFC.`6749`.Error.self) {
-            try request.verifier
+            try IETF.RFC.`7636`.Token.verifier(in: request)
         }
     }
 }
