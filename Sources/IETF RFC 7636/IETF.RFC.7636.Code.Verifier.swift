@@ -33,7 +33,7 @@ extension IETF.RFC.`7636`.Code.Verifier {
             return rawValue
 
         case .s256:
-            let digest = NIST.FIPS.`180`.`4`.SHA256.digest([Byte](utf8: rawValue))
+            let digest = NIST.FIPS.`180-4`.SHA256.digest([Byte](utf8: rawValue))
             return String.base64URL(digest.bytes)
         }
     }
