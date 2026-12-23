@@ -1,7 +1,7 @@
 public import Byte
 internal import IETF_RFC_4648
 public import IETF_RFC_6749
-internal import NIST_FIPS_180_4
+internal import NIST_FIPS_180
 
 extension IETF.RFC.`7636`.Code {
 
@@ -33,7 +33,7 @@ extension IETF.RFC.`7636`.Code.Verifier {
             return rawValue
 
         case .s256:
-            let digest = NIST.FIPS.`180-4`.SHA256.digest([Byte](utf8: rawValue))
+            let digest = NIST.FIPS.`180`.SHA256.digest([Byte](utf8: rawValue))
             return String.base64URL(digest.bytes)
         }
     }
