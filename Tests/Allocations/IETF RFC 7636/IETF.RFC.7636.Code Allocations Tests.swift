@@ -1,5 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Byte
     import IETF_RFC_7636
     import Testing
 
@@ -22,6 +23,14 @@
         func `a valid verifier makes no allocation`() {
             Self.record("IETF.RFC.`7636`.Code.Verifier.init(_:)", expected: 0) {
                 do { Benchmark.consume(try IETF.RFC.`7636`.Code.Verifier("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")) } catch {}
+            }
+        }
+
+        @Test
+        func `a verifier made from 32 bytes holds its string`() {
+            let bytes = [Byte](repeating: Byte(bitPattern: 7), count: 32)
+            Self.record("IETF.RFC.`7636`.Code.Verifier.init(bytes:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`7636`.Code.Verifier(bytes: bytes)) } catch {}
             }
         }
     }

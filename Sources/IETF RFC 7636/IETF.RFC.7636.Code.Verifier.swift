@@ -15,7 +15,7 @@ extension IETF.RFC.`7636`.Code {
         }
 
         public init(bytes: some Swift.Collection<Byte>) throws(IETF.RFC.`6749`.Error) {
-            try self.init(String.base64URL(bytes))
+            try self.init([Byte](bytes).base64URL.encoded())
         }
     }
 }
