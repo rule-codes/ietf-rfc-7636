@@ -15,7 +15,7 @@ extension IETF.RFC.`7636`.Code {
         }
 
         public init(bytes: some Swift.Collection<Byte>) throws(IETF.RFC.`6749`.Error) {
-            try self.init([Byte](bytes).base64URL.encoded())
+            try self.init([Byte](bytes).base64URL.encoded(padding: .omitted))
         }
     }
 }
@@ -34,7 +34,7 @@ extension IETF.RFC.`7636`.Code.Verifier {
 
         case .s256:
             let digest = NIST.FIPS.`180`.SHA256.digest([Byte](utf8: rawValue))
-            return String.base64URL(digest.bytes)
+            return String.base64URL(digest.bytes, padding: .omitted)
         }
     }
 }
