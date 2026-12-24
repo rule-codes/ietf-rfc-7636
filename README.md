@@ -28,7 +28,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### IETF_RFC_7636
 
 - `IETF.RFC.7636` (enum)
+- `IETF.RFC.7636.Authorization` (enum)
 - `IETF.RFC.7636.Code` (enum)
 - `IETF.RFC.7636.Code.Challenge` (struct)
 - `IETF.RFC.7636.Code.Challenge.Method` (enum)
 - `IETF.RFC.7636.Code.Verifier` (struct)
+- `IETF.RFC.7636.Token` (enum)
