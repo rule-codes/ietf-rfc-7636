@@ -225,3 +225,121 @@ extension `IETF.RFC.7636 Tests`.Unit {
         #expect(String(describing: challenge) == tests.challenge)
     }
 }
+
+extension `IETF.RFC.7636 Tests`.Unit {
+
+    @Test
+    func `4.3 a request carries the caller's extensions after the challenge`() throws {
+        let tests = `IETF.RFC.7636 Tests`.self
+        let request = try IETF.RFC.`7636`.Authorization.request(
+            clientID: .init("c"),
+            scope: .init("read"),
+            challenge: .init(tests.challenge, method: .s256),
+            extensions: [.init(name: "prompt", value: "none")]
+        )
+        #expect(
+            request.query
+                == "response_type=code&client_id=c&scope=read&code_challenge=\(tests.challenge)"
+                + "&code_challenge_method=S256&prompt=none"
+        )
+    }
+
+    @Test
+    func `4.5 a token request carries the caller's extensions after the verifier`() throws {
+        let tests = `IETF.RFC.7636 Tests`.self
+        let request = try IETF.RFC.`7636`.Token.request(
+            code: .init("abc"),
+            clientID: .init("c"),
+            verifier: .init(tests.verifier),
+            extensions: [.init(name: "resource", value: "x")]
+        )
+        #expect(
+            request.body
+                == "grant_type=authorization_code&code=abc&client_id=c&code_verifier=\(tests.verifier)&resource=x"
+        )
+    }
+}
+
+extension `IETF.RFC.7636 Tests`.`Edge Case` {
+
+    @Test
+    func `4.1 a verifier says which rule it breaks`() {
+        #expect(
+            throws: IETF.RFC.`6749`.Error.invalidParameter(
+                "code_verifier",
+                reason: "must be 43 to 128 characters long, found 42"
+            )
+        ) {
+            try `IETF.RFC.7636 Tests`.Code.Verifier(String(repeating: "a", count: 42))
+        }
+        #expect(
+            throws: IETF.RFC.`6749`.Error.invalidParameter(
+                "code_verifier",
+                reason: "must contain only unreserved characters"
+            )
+        ) {
+            try `IETF.RFC.7636 Tests`.Code.Verifier(String(repeating: "+", count: 43))
+        }
+    }
+
+    @Test
+    func `4.2 a challenge outside the grammar is refused under its own name`() {
+        #expect(
+            throws: IETF.RFC.`6749`.Error.invalidParameter(
+                "code_challenge",
+                reason: "must be 43 to 128 characters long, found 129"
+            )
+        ) {
+            try `IETF.RFC.7636 Tests`.Code.Challenge(String(repeating: "a", count: 129), method: .plain)
+        }
+    }
+
+    @Test
+    func `4.3 an unknown method is refused with the methods there are`() {
+        #expect(
+            throws: IETF.RFC.`6749`.Error.invalidParameter(
+                "code_challenge_method",
+                reason: "must be 'plain' or 'S256', found 's256'"
+            )
+        ) {
+            try `IETF.RFC.7636 Tests`.Code.Challenge.Method("s256")
+        }
+    }
+
+    @Test
+    func `4.3 a method given twice when building is refused`() {
+        #expect(throws: IETF.RFC.`6749`.Error.repeatedParameter("code_challenge_method")) {
+            try IETF.RFC.`7636`.Authorization.request(
+                clientID: .init("c"),
+                challenge: .init(`IETF.RFC.7636 Tests`.challenge, method: .s256),
+                extensions: [.init(name: "code_challenge_method", value: "plain")]
+            )
+        }
+    }
+
+    @Test
+    func `4.5 a verifier given twice when building is refused`() {
+        #expect(throws: IETF.RFC.`6749`.Error.repeatedParameter("code_verifier")) {
+            try IETF.RFC.`7636`.Token.request(
+                code: .init("abc"),
+                verifier: .init(`IETF.RFC.7636 Tests`.verifier),
+                extensions: [.init(name: "code_verifier", value: "x")]
+            )
+        }
+    }
+
+    @Test
+    func `4.6 a plain challenge is not verified by a longer verifier that starts with it`() throws {
+        let tests = `IETF.RFC.7636 Tests`.self
+        let challenge = try tests.Code.Challenge(tests.verifier, method: .plain)
+        #expect(!challenge.isVerified(by: try tests.Code.Verifier(tests.verifier + "a")))
+    }
+
+    @Test
+    func `4.6 a plain challenge is not verified by a verifier with two characters exchanged`() throws {
+        let tests = `IETF.RFC.7636 Tests`.self
+        let middle = String(repeating: "x", count: 41)
+        let challenge = try tests.Code.Challenge("a" + middle + "b", method: .plain)
+        #expect(!challenge.isVerified(by: try tests.Code.Verifier("b" + middle + "a")))
+    }
+}
